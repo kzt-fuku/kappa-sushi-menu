@@ -67,6 +67,7 @@
     .list-head {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px;
       padding: 0 var(--page-padding) 8px;
@@ -120,14 +121,14 @@
     </div>
     <ul class="stats">
       <li class="stat">
-        <span class="stat-label">食べた皿数（4名）</span>
-        <span class="stat-value"><span id="total-qty">—</span><small>皿</small></span>
-        <span class="stat-sub"><span id="kinds">—</span>種類</span>
+        <span class="stat-label">食べた貫数（4名）</span>
+        <span class="stat-value"><span id="total-kan">—</span><small>貫</small></span>
+        <span class="stat-sub"><span id="total-qty">—</span>皿・<span id="kinds">—</span>種類・巻物<span id="total-roll">—</span>本</span>
       </li>
       <li class="stat">
         <span class="stat-label">1人あたり</span>
-        <span class="stat-value"><span id="per-qty">—</span><small>皿</small></span>
-        <span class="stat-sub">通常価格 <span id="per-price">—</span>円分</span>
+        <span class="stat-value"><span id="per-kan">—</span><small>貫</small></span>
+        <span class="stat-sub"><span id="per-qty">—</span>皿・<span id="per-price">—</span>円分</span>
       </li>
       <li class="stat">
         <span class="stat-label">得した金額</span>
@@ -146,7 +147,8 @@
     <div class="list-head">
       <h2 id="list-title">食べたもの</h2>
       <div class="sort" role="group" aria-label="並び順">
-        <button type="button" class="sort-button" data-sort="qty" aria-pressed="true">皿数順</button>
+        <button type="button" class="sort-button" data-sort="kan" aria-pressed="true">貫数順</button>
+        <button type="button" class="sort-button" data-sort="qty" aria-pressed="false">皿数順</button>
         <button type="button" class="sort-button" data-sort="amount" aria-pressed="false">金額順</button>
         <button type="button" class="sort-button" data-sort="receipt" aria-pressed="false">注文順</button>
       </div>
@@ -157,6 +159,7 @@
   <footer class="page-footer">
     <ul>
       <li>品名と数量はレシートの表記どおりです。皿数はレシートの合計点数135点から食べ放題料金の4点を除いた数です</li>
+      <li>貫数は公式メニューの提供量と商品写真で確認しました（赤えび・中とろは1皿1貫、期間限定プレートは5貫、ほかのにぎり・軍艦は1皿2貫）。巻物・サイド・デザートは貫数に含めていません</li>
       <li>通常価格は2026年12月18日に公式メニューで確認した店内飲食・税込価格です。店舗によって価格が異なります</li>
       <li>支払いは食べ放題（一般）3,890円×4名から平日学割とクーポンを引いた額です</li>
       <li>レシートの品名が公式と違うものは、注記の商品として計算しています</li>
@@ -165,64 +168,74 @@
   </footer>
 
   <script>
-    // レシート（2026-12-18）の読み取り結果。price は公式の店内税込価格（1注文あたり）
+    // レシート（2026-12-18）の読み取り結果。qty は注文数（皿）、unit は1皿の提供量、
+    // kan は1皿の貫数（にぎり・軍艦のみ）、roll は1皿の巻物の本数、price は公式の店内税込価格（1皿あたり）
     const PAID = 9160;
     const PEOPLE = 4;
     const ITEMS = [
-    {"name": "まぐろ", "qty": 16, "price": 121},
-    {"name": "活〆寒ぶり", "qty": 8, "price": 176, "note": "公式名「国産 活〆寒ぶり」"},
-    {"name": "サーモン", "qty": 14, "price": 110},
-    {"name": "期間限定プレート&茶碗蒸", "qty": 4, "price": 1056, "note": "ごち寿司 冬の贅沢5貫プレート 759円＋茶碗蒸し 297円として計算"},
-    {"name": "サーモンマヨ炙り", "qty": 1, "price": 176},
-    {"name": "赤えび", "qty": 17, "price": 176},
-    {"name": "中とろ", "qty": 8, "price": 209},
-    {"name": "赤貝", "qty": 2, "price": 209},
-    {"name": "つぶ貝", "qty": 7, "price": 209},
-    {"name": "胡瓜醤油ドレッシングマヨ", "qty": 1, "price": 209, "note": "公式名「きゅうり醤油ドレッシングマヨ」"},
-    {"name": "えんがわ", "qty": 4, "price": 209},
-    {"name": "とろサーモン", "qty": 4, "price": 209},
-    {"name": "テリヤキハンバーグ", "qty": 1, "price": 121},
-    {"name": "えび天にぎり", "qty": 1, "price": 209},
-    {"name": "オクライカめかぶ軍艦", "qty": 1, "price": 110},
-    {"name": "ねぎとろ軍艦", "qty": 1, "price": 110},
-    {"name": "甘ガリ天盛り", "qty": 1, "price": 110},
-    {"name": "玉ねぎ天盛り", "qty": 1, "price": 209},
-    {"name": "牛カルビ炙り", "qty": 3, "price": 209},
-    {"name": "牛カルビマヨ炙り", "qty": 2, "price": 253, "note": "公式名「牛カルビたっぷりマヨ炙り」"},
-    {"name": "えび天巻", "qty": 2, "price": 209},
-    {"name": "甘酢生姜", "qty": 2, "price": 0, "note": "甘ガリ。単品価格なし"},
-    {"name": "あおさの赤だし", "qty": 3, "price": 253, "note": "公式名「あおさの味噌汁」（地域により赤だしで提供）"},
-    {"name": "とろサーモン塩炙り", "qty": 2, "price": 209},
-    {"name": "なっとう軍艦", "qty": 1, "price": 110, "note": "公式名「国産 納豆軍艦」"},
-    {"name": "アボカドえび", "qty": 1, "price": 209},
-    {"name": "たこ", "qty": 3, "price": 209, "note": "公式名「生たこ」"},
-    {"name": "活〆真鯛", "qty": 3, "price": 209, "note": "2貫"},
-    {"name": "びん長まぐろ", "qty": 2, "price": 110},
-    {"name": "いか", "qty": 1, "price": 110, "note": "公式名「天然むらさきいか」"},
-    {"name": "プレミアムプリン", "qty": 2, "price": 352},
-    {"name": "チョコレートケーキ", "qty": 2, "price": 352},
-    {"name": "クリームケーキ", "qty": 1, "price": 209, "note": "「しっとりクリームケーキ」として計算"},
-    {"name": "茶碗蒸し", "qty": 1, "price": 297},
-    {"name": "いなり", "qty": 1, "price": 110},
-    {"name": "玉子", "qty": 1, "price": 110},
-    {"name": "ししゃもっこ軍艦", "qty": 1, "price": 176},
-    {"name": "アボカドサーモン", "qty": 1, "price": 209},
-    {"name": "炙りお肉寿司", "qty": 1, "price": 110},
-    {"name": "京わらび餅", "qty": 2, "price": 110},
-    {"name": "卵黄納豆軍艦", "qty": 1, "price": 176}
+    {"name": "まぐろ", "qty": 16, "unit": "2貫", "kan": 2, "price": 121},
+    {"name": "活〆寒ぶり", "qty": 8, "unit": "2貫", "kan": 2, "price": 176, "note": "公式名「国産 活〆寒ぶり」"},
+    {"name": "サーモン", "qty": 14, "unit": "2貫", "kan": 2, "price": 110},
+    {"name": "期間限定プレート&茶碗蒸", "qty": 4, "unit": "5貫＋茶碗蒸し", "kan": 5, "price": 1056, "note": "ごち寿司 冬の贅沢5貫プレート 759円＋茶碗蒸し 297円として計算"},
+    {"name": "サーモンマヨ炙り", "qty": 1, "unit": "2貫", "kan": 2, "price": 176},
+    {"name": "赤えび", "qty": 17, "unit": "1貫", "kan": 1, "price": 176},
+    {"name": "中とろ", "qty": 8, "unit": "1貫", "kan": 1, "price": 209},
+    {"name": "赤貝", "qty": 2, "unit": "2貫", "kan": 2, "price": 209},
+    {"name": "つぶ貝", "qty": 7, "unit": "2貫", "kan": 2, "price": 209},
+    {"name": "胡瓜醤油ドレッシングマヨ", "qty": 1, "unit": "1皿", "price": 209, "note": "公式名「きゅうり醤油ドレッシングマヨ」"},
+    {"name": "えんがわ", "qty": 4, "unit": "2貫", "kan": 2, "price": 209},
+    {"name": "とろサーモン", "qty": 4, "unit": "2貫", "kan": 2, "price": 209},
+    {"name": "テリヤキハンバーグ", "qty": 1, "unit": "2貫", "kan": 2, "price": 121},
+    {"name": "えび天にぎり", "qty": 1, "unit": "2貫", "kan": 2, "price": 209},
+    {"name": "オクライカめかぶ軍艦", "qty": 1, "unit": "2貫", "kan": 2, "price": 110},
+    {"name": "ねぎとろ軍艦", "qty": 1, "unit": "2貫", "kan": 2, "price": 110},
+    {"name": "甘ガリ天盛り", "qty": 1, "unit": "1皿", "price": 110},
+    {"name": "玉ねぎ天盛り", "qty": 1, "unit": "1皿", "price": 209},
+    {"name": "牛カルビ炙り", "qty": 3, "unit": "2貫", "kan": 2, "price": 209},
+    {"name": "牛カルビマヨ炙り", "qty": 2, "unit": "2貫", "kan": 2, "price": 253, "note": "公式名「牛カルビたっぷりマヨ炙り」"},
+    {"name": "えび天巻", "qty": 2, "unit": "1本（3切れ）", "roll": 1, "price": 209},
+    {"name": "甘酢生姜", "qty": 2, "unit": "1皿", "price": 0, "note": "甘ガリ。単品価格なし"},
+    {"name": "あおさの赤だし", "qty": 3, "unit": "1杯", "price": 253, "note": "公式名「あおさの味噌汁」（地域により赤だしで提供）"},
+    {"name": "とろサーモン塩炙り", "qty": 2, "unit": "2貫", "kan": 2, "price": 209},
+    {"name": "なっとう軍艦", "qty": 1, "unit": "2貫", "kan": 2, "price": 110, "note": "公式名「国産 納豆軍艦」"},
+    {"name": "アボカドえび", "qty": 1, "unit": "2貫", "kan": 2, "price": 209},
+    {"name": "たこ", "qty": 3, "unit": "2貫", "kan": 2, "price": 209, "note": "公式名「生たこ」"},
+    {"name": "活〆真鯛", "qty": 3, "unit": "2貫", "kan": 2, "price": 209},
+    {"name": "びん長まぐろ", "qty": 2, "unit": "2貫", "kan": 2, "price": 110},
+    {"name": "いか", "qty": 1, "unit": "2貫", "kan": 2, "price": 110, "note": "公式名「天然むらさきいか」"},
+    {"name": "プレミアムプリン", "qty": 2, "unit": "1個", "price": 352},
+    {"name": "チョコレートケーキ", "qty": 2, "unit": "1個", "price": 352},
+    {"name": "クリームケーキ", "qty": 1, "unit": "1個", "price": 209, "note": "「しっとりクリームケーキ」として計算"},
+    {"name": "茶碗蒸し", "qty": 1, "unit": "1個", "price": 297},
+    {"name": "いなり", "qty": 1, "unit": "2貫", "kan": 2, "price": 110},
+    {"name": "玉子", "qty": 1, "unit": "2貫", "kan": 2, "price": 110},
+    {"name": "ししゃもっこ軍艦", "qty": 1, "unit": "2貫", "kan": 2, "price": 176},
+    {"name": "アボカドサーモン", "qty": 1, "unit": "2貫", "kan": 2, "price": 209},
+    {"name": "炙りお肉寿司", "qty": 1, "unit": "2貫", "kan": 2, "price": 110},
+    {"name": "京わらび餅", "qty": 2, "unit": "1皿", "price": 110},
+    {"name": "卵黄納豆軍艦", "qty": 1, "unit": "2貫", "kan": 2, "price": 176}
     ];
 
     const yen = (n) => n.toLocaleString("ja-JP");
     const totalQty = ITEMS.reduce((s, i) => s + i.qty, 0);
     const totalPrice = ITEMS.reduce((s, i) => s + i.qty * i.price, 0);
-    const maxQty = Math.max(...ITEMS.map((i) => i.qty));
+    const kanOf = (i) => (i.kan || 0) * i.qty;
+    const totalKan = ITEMS.reduce((s, i) => s + kanOf(i), 0);
+    const totalRoll = ITEMS.reduce((s, i) => s + (i.roll || 0) * i.qty, 0);
+    // 貫数がない品は、提供量の助数詞（1杯 → 杯）で数える
+    const counterOf = (i) => (i.kan ? "貫" : i.unit.match(/^\d+(\D)/)[1]);
+    const countOf = (i) => (i.kan ? kanOf(i) : i.qty * (i.roll || 1));
+    const maxCount = Math.max(...ITEMS.map(countOf));
 
     const setText = (id, text) => { document.getElementById(id).textContent = text; };
     setText("total-price", yen(totalPrice));
     setText("paid", yen(PAID));
     setText("ratio", (totalPrice / PAID).toFixed(2));
+    setText("total-kan", totalKan);
+    setText("total-roll", totalRoll);
     setText("total-qty", totalQty);
     setText("kinds", ITEMS.length);
+    setText("per-kan", (totalKan / PEOPLE).toFixed(1));
     setText("per-qty", (totalQty / PEOPLE).toFixed(1));
     setText("per-price", yen(Math.round(totalPrice / PEOPLE)));
     setText("saved", yen(totalPrice - PAID));
@@ -231,6 +244,7 @@
     setText("per-paid", yen(Math.round(PAID / PEOPLE)));
 
     const SORTS = {
+      kan: (a, b) => kanOf(b) - kanOf(a) || b.qty - a.qty || a.order - b.order,
       qty: (a, b) => b.qty - a.qty || b.qty * b.price - a.qty * a.price || a.order - b.order,
       amount: (a, b) => b.qty * b.price - a.qty * a.price || b.qty - a.qty || a.order - b.order,
       receipt: (a, b) => a.order - b.order,
@@ -242,12 +256,15 @@
       list.replaceChildren(...[...ITEMS].sort(SORTS[sortKey]).map((item) => {
         const li = document.createElement("li");
         li.className = "eaten-row";
-        const unit = item.price > 0 ? `${yen(item.price)}円 × ${item.qty}` : "単品価格なし";
+        const amount = item.price === 0 ? "単品価格なし"
+          : item.qty === 1 ? `${yen(item.price)}円`
+          : `${yen(item.qty * item.price)}円（${yen(item.price)}円×${item.qty}）`;
         li.innerHTML = `
           <span class="eaten-name"></span>
-          <span class="eaten-qty">${item.qty}<small>皿</small></span>
-          <span class="bar" aria-hidden="true"><span style="width:${(item.qty / maxQty) * 100}%"></span></span>
-          <span class="eaten-meta"><span>${unit}</span><span>${yen(item.qty * item.price)}円</span></span>`;
+          <span class="eaten-qty">${countOf(item)}<small>${counterOf(item)}</small></span>
+          <span class="bar" aria-hidden="true"><span style="width:${(countOf(item) / maxCount) * 100}%"></span></span>
+          <span class="eaten-meta"><span class="eaten-unit"></span><span>${amount}</span></span>`;
+        li.querySelector(".eaten-unit").textContent = item.unit === "1皿" ? `${item.qty}皿` : `${item.qty}皿（1皿${item.unit}）`;
         li.querySelector(".eaten-name").textContent = item.name;
         if (item.note) {
           const note = document.createElement("span");
@@ -265,7 +282,7 @@
         render(button.dataset.sort);
       });
     });
-    render("qty");
+    render("kan");
   </script>
 </body>
 </html>
