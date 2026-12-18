@@ -1,5 +1,5 @@
 {
-  "checkedDate": "2026-11-17",
+  "checkedDate": "2026-12-18",
   "officialMenuUrl": "https://www.kappasushi.jp/menu2",
   "genres": [
     "期間限定ネタ",
@@ -14,9 +14,9 @@
   ],
   "items": [
     {
-      "name": "北海道祭り5貫プレート（単品）",
-      "officialName": "ごち寿司北海道祭り５貫プレート",
-      "code": "06220",
+      "name": "冬の贅沢5貫プレート（単品）",
+      "officialName": "ごち寿司 冬の贅沢5貫プレート",
+      "code": "06011",
       "quantity": "5貫",
       "price": 759,
       "priceLabel": "759円〜",
@@ -24,7 +24,7 @@
         "期間限定ネタ"
       ],
       "reason": null,
-      "note": "写真の茶碗蒸しは別注文で297円〜。合計1,056円〜"
+      "note": "公式名「ごち寿司 冬の贅沢5貫プレート」"
     },
     {
       "name": "鯛スープの塩ラーメン（メンマチャーシュー）",
@@ -118,19 +118,6 @@
       "note": null
     },
     {
-      "name": "フライドポテト ～トリュフマヨ添え～",
-      "officialName": "フライドポテト～トリュフマヨ添え～",
-      "code": "06428",
-      "quantity": "1皿",
-      "price": 352,
-      "priceLabel": "352円〜",
-      "genres": [
-        "サイドメニュー"
-      ],
-      "reason": null,
-      "note": null
-    },
-    {
       "name": "チョコレートケーキ",
       "officialName": "チョコレートケーキ",
       "code": "06719",
@@ -148,19 +135,6 @@
       "officialName": "ベイクドチーズケーキ",
       "code": "06718",
       "quantity": "1個",
-      "price": 352,
-      "priceLabel": "352円〜",
-      "genres": [
-        "デザート"
-      ],
-      "reason": null,
-      "note": null
-    },
-    {
-      "name": "紅茶ゼリー ～ホイップ添え～",
-      "officialName": "紅茶ゼリー～ホイップ添え～",
-      "code": "06524",
-      "quantity": "1皿",
       "price": 352,
       "priceLabel": "352円〜",
       "genres": [
@@ -420,19 +394,6 @@
       "note": null
     },
     {
-      "name": "なす天盛り ～天つゆ付き～",
-      "officialName": "なす天盛り～天つゆ付き～",
-      "code": "06786",
-      "quantity": "1皿",
-      "price": 209,
-      "priceLabel": "209円〜",
-      "genres": [
-        "サイドメニュー"
-      ],
-      "reason": null,
-      "note": null
-    },
-    {
       "name": "玉ねぎと油揚げの味噌汁",
       "officialName": "玉ねぎと油揚げの味噌汁",
       "code": "06606",
@@ -459,6 +420,73 @@
       "note": null
     },
     {
+      "name": "えび天にぎり",
+      "officialName": "えび天にぎり",
+      "code": "06669",
+      "quantity": "2貫",
+      "price": 209,
+      "priceLabel": "209円〜",
+      "genres": [
+        "炙り・天ぷら"
+      ],
+      "reason": null,
+      "note": null
+    },
+    {
+      "name": "えび天にぎりマヨ",
+      "officialName": "えび天にぎりマヨ",
+      "code": "06667",
+      "quantity": "2貫",
+      "price": 209,
+      "priceLabel": "209円〜",
+      "genres": [
+        "炙り・天ぷら",
+        "チーズ・マヨ"
+      ],
+      "reason": null,
+      "note": null
+    },
+    {
+      "name": "さくさくイカ天にぎり",
+      "officialName": "さくさくイカ天にぎり",
+      "code": "06668",
+      "quantity": "2貫",
+      "price": 209,
+      "priceLabel": "209円〜",
+      "genres": [
+        "炙り・天ぷら"
+      ],
+      "reason": null,
+      "note": null
+    },
+    {
+      "name": "さくさくイカ天にぎりマヨ",
+      "officialName": "さくさくイカ天にぎりマヨ",
+      "code": "06603",
+      "quantity": "2貫",
+      "price": 209,
+      "priceLabel": "209円〜",
+      "genres": [
+        "炙り・天ぷら",
+        "チーズ・マヨ"
+      ],
+      "reason": null,
+      "note": null
+    },
+    {
+      "name": "まいたけ天にぎり",
+      "officialName": "国産 まいたけ天にぎり",
+      "code": "06064",
+      "quantity": "2貫",
+      "price": 209,
+      "priceLabel": "209円〜",
+      "genres": [
+        "炙り・天ぷら"
+      ],
+      "reason": null,
+      "note": "公式名「国産 まいたけ天にぎり」"
+    },
+    {
       "name": "赤えび",
       "officialName": "赤えび",
       "code": "06120",
@@ -481,19 +509,6 @@
       "genres": [
         "炙り・天ぷら",
         "チーズ・マヨ"
-      ],
-      "reason": null,
-      "note": null
-    },
-    {
-      "name": "活〆はまち（2貫）",
-      "officialName": "活〆はまち(二貫)",
-      "code": "06139",
-      "quantity": "2貫",
-      "price": 176,
-      "priceLabel": "176円〜",
-      "genres": [
-        "定番にぎり"
       ],
       "reason": null,
       "note": null
@@ -540,35 +555,9 @@
       "note": null
     },
     {
-      "name": "えび天にぎり",
-      "officialName": "えび天にぎり",
-      "code": "06669",
-      "quantity": "2貫",
-      "price": 176,
-      "priceLabel": "176円〜",
-      "genres": [
-        "炙り・天ぷら"
-      ],
-      "reason": null,
-      "note": null
-    },
-    {
       "name": "煮穴子",
       "officialName": "煮穴子",
       "code": "06024",
-      "quantity": "2貫",
-      "price": 176,
-      "priceLabel": "176円〜",
-      "genres": [
-        "定番にぎり"
-      ],
-      "reason": null,
-      "note": null
-    },
-    {
-      "name": "国産炭焼きかつおたたき（2貫）",
-      "officialName": "国産炭焼きかつおたたき(二貫)",
-      "code": "06560",
       "quantity": "2貫",
       "price": 176,
       "priceLabel": "176円〜",
@@ -675,74 +664,6 @@
       "note": null
     },
     {
-      "name": "えび天にぎりマヨ",
-      "officialName": "えび天にぎりマヨ",
-      "code": "06667",
-      "quantity": "2貫",
-      "price": 176,
-      "priceLabel": "176円〜",
-      "genres": [
-        "炙り・天ぷら",
-        "チーズ・マヨ"
-      ],
-      "reason": null,
-      "note": null
-    },
-    {
-      "name": "さくさくイカ天にぎり",
-      "officialName": "さくさくイカ天にぎり",
-      "code": "06668",
-      "quantity": "2貫",
-      "price": 176,
-      "priceLabel": "176円〜",
-      "genres": [
-        "炙り・天ぷら"
-      ],
-      "reason": null,
-      "note": null
-    },
-    {
-      "name": "さくさくイカ天にぎりマヨ",
-      "officialName": "さくさくイカ天にぎりマヨ",
-      "code": "06603",
-      "quantity": "2貫",
-      "price": 176,
-      "priceLabel": "176円〜",
-      "genres": [
-        "炙り・天ぷら",
-        "チーズ・マヨ"
-      ],
-      "reason": null,
-      "note": null
-    },
-    {
-      "name": "まいたけ天にぎり",
-      "officialName": "まいたけ天にぎり",
-      "code": "06064",
-      "quantity": "2貫",
-      "price": 176,
-      "priceLabel": "176円〜",
-      "genres": [
-        "炙り・天ぷら"
-      ],
-      "reason": null,
-      "note": null
-    },
-    {
-      "name": "合鴨ロースオニオンマヨ",
-      "officialName": "合鴨ロース オニオンマヨ",
-      "code": "06339",
-      "quantity": "2貫",
-      "price": 176,
-      "priceLabel": "176円〜",
-      "genres": [
-        "チーズ・マヨ",
-        "肉ネタ"
-      ],
-      "reason": null,
-      "note": null
-    },
-    {
       "name": "かにみそ",
       "officialName": "かにみそ",
       "code": "06445",
@@ -808,19 +729,6 @@
       "note": null
     },
     {
-      "name": "かにカマきゅうりコーン小鉢",
-      "officialName": "かにカマきゅうりコーン小鉢",
-      "code": "06782",
-      "quantity": "1皿",
-      "price": 176,
-      "priceLabel": "176円〜",
-      "genres": [
-        "サイドメニュー"
-      ],
-      "reason": null,
-      "note": null
-    },
-    {
       "name": "まぐろ",
       "officialName": "まぐろ",
       "code": "06060",
@@ -850,19 +758,6 @@
       "name": "てりやきハンバーグ",
       "officialName": "てりやきハンバーグ",
       "code": "09262",
-      "quantity": "2貫",
-      "price": 121,
-      "priceLabel": "121円〜",
-      "genres": [
-        "肉ネタ"
-      ],
-      "reason": null,
-      "note": null
-    },
-    {
-      "name": "合鴨ロース",
-      "officialName": "合鴨ロース",
-      "code": "06320",
       "quantity": "2貫",
       "price": 121,
       "priceLabel": "121円〜",
@@ -910,19 +805,6 @@
       ],
       "reason": null,
       "note": null
-    },
-    {
-      "name": "なす揚げびたし",
-      "officialName": "なすの揚げびたし",
-      "code": "06808",
-      "quantity": "2貫",
-      "price": 121,
-      "priceLabel": "121円〜",
-      "genres": [
-        "定番にぎり"
-      ],
-      "reason": null,
-      "note": "公式名「なすの揚げびたし」"
     },
     {
       "name": "さっぱりシューアイス",
@@ -1095,8 +977,8 @@
     },
     {
       "name": "なっとう軍艦",
-      "officialName": "なっとう軍艦",
-      "code": "06555",
+      "officialName": "国産 納豆軍艦",
+      "code": "06346",
       "quantity": "2貫",
       "price": 110,
       "priceLabel": "110円〜",
@@ -1104,12 +986,12 @@
         "軍艦"
       ],
       "reason": null,
-      "note": null
+      "note": "公式名「国産 納豆軍艦」"
     },
     {
       "name": "なっとう巻",
-      "officialName": "なっとう巻",
-      "code": "06684",
+      "officialName": "国産 納豆巻",
+      "code": "06347",
       "quantity": "1本",
       "price": 110,
       "priceLabel": "110円〜",
@@ -1117,7 +999,7 @@
         "巻物"
       ],
       "reason": null,
-      "note": null
+      "note": "公式名「国産 納豆巻」"
     },
     {
       "name": "たらこマヨ軍艦",
@@ -1257,17 +1139,6 @@
       "genres": [],
       "reason": "単品価格の掲載なし",
       "note": "甘ガリ天盛りは別商品として110円〜"
-    },
-    {
-      "name": "天つゆ",
-      "officialName": null,
-      "code": null,
-      "quantity": null,
-      "price": null,
-      "priceLabel": "—",
-      "genres": [],
-      "reason": "単品価格の掲載なし",
-      "note": "なす天盛りの付属品として公式メニューに掲載"
     }
   ]
 }

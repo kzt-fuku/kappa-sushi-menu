@@ -108,15 +108,15 @@ async function checkOrdering(page, data, width, problems) {
   await click("#toast-undo");
   await expectTotal(expected, 3, "取り消し");
 
-  // 北海道祭りプレートを追加し、注文リストで数量変更・削除・元に戻す
-  await clickRow("北海道祭り5貫プレート（単品）");
+  // 冬の贅沢プレートを追加し、注文リストで数量変更・削除・元に戻す
+  await clickRow("冬の贅沢5貫プレート（単品）");
   await click("#quantity-order");
-  expected += priceOf("北海道祭り5貫プレート（単品）");
+  expected += priceOf("冬の贅沢5貫プレート（単品）");
   await expectTotal(expected, 4, "プレート追加");
   await click("#open-order-list");
   if (!(await isOpen("#order-sheet"))) fail("注文リストが開かない");
   const lines = await page.$$eval(".order-line", (els) => els.map((el) => el.querySelector(".order-line-name").textContent));
-  if (lines.join(",") !== "中とろ,北海道祭り5貫プレート（単品）") fail(`注文リストの内容: ${lines.join(",")}`);
+  if (lines.join(",") !== "中とろ,冬の贅沢5貫プレート（単品）") fail(`注文リストの内容: ${lines.join(",")}`);
   if (await text("#sheet-total") !== yen(expected)) fail(`注文リストの合計: ${await text("#sheet-total")}`);
   await page.$$eval(".order-line", (els) => els[0].querySelectorAll(".stepper-button")[1].click());
   expected += priceOf("中とろ");
@@ -149,14 +149,14 @@ async function checkOrdering(page, data, width, problems) {
     if (!/^kappa-order-\d{8}-\d{4}\.png$/.test(pngName)) fail(`画像のファイル名: ${pngName}`);
   }
   await page.$$eval(".order-line", (els) => els[0].querySelector(".remove-button").click());
-  await expectTotal(priceOf("北海道祭り5貫プレート（単品）"), 1, "リストで削除");
+  await expectTotal(priceOf("冬の贅沢5貫プレート（単品）"), 1, "リストで削除");
   const toastInSheet = await page.$eval("#toast", (el) => el.closest("#order-sheet") !== null && !el.hidden);
   if (!toastInSheet) fail("注文リスト表示中に取り消しが表示されない");
   await click("#toast-undo");
   await expectTotal(expected, 5, "削除の取り消し");
   await page.$eval("#order-sheet [data-close]", (el) => el.click());
   const frequent1 = await frequentNames(page);
-  if (frequent1 !== "中とろ:これまでに4皿,北海道祭り5貫プレート（単品）:これまでに1皿") fail(`よく頼む（今回分）: ${frequent1}`);
+  if (frequent1 !== "中とろ:これまでに4皿,冬の贅沢5貫プレート（単品）:これまでに1皿") fail(`よく頼む（今回分）: ${frequent1}`);
 
   // 再読み込みしても記録が残る
   await page.reload({ waitUntil: "networkidle0" });
@@ -195,7 +195,7 @@ async function checkOrdering(page, data, width, problems) {
 
   // 消去した注文も「よく頼む」に残る（中とろ4・まぐろ2・プレート1）
   const frequent2 = await frequentNames(page);
-  if (frequent2 !== "中とろ:これまでに4皿,まぐろ:これまでに2皿,北海道祭り5貫プレート（単品）:これまでに1皿") fail(`よく頼む（履歴）: ${frequent2}`);
+  if (frequent2 !== "中とろ:これまでに4皿,まぐろ:これまでに2皿,冬の贅沢5貫プレート（単品）:これまでに1皿") fail(`よく頼む（履歴）: ${frequent2}`);
   await page.evaluate(() => Array.from(document.querySelectorAll(".genre-button")).find((b) => b.textContent === "よく頼む").click());
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, `w${width}-frequent.png`) });
 }
