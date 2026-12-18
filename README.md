@@ -21,6 +21,7 @@ docs/                       GitHub Pages の公開元（main ブランチの /do
   js/app.js                 一覧表示・ジャンル切り替え・注文の記録画面
   data/menu.json            品名・価格・ジャンル・提供量・注記の共通データ
   kappa-sushi-price-list.pdf  印刷用 PDF（tools で生成）
+  eaten/YYYY-MM-DD/index.html  食べ放題の記録ページ（レシートから集計。単独で動く 1 ファイル）
 tools/                      データ生成・PDF 生成・表示確認（公開しない）
   build_data.py             menu.json を生成し、公式 JSON と商品コードで照合
   verify_against_pdf.py     menu.json を既存のランキング PDF と照合
@@ -49,6 +50,14 @@ npm run check:live                          # 公開ページで表示確認
 - 注文の記録は端末ごと（各自のスマホ）に保存され、サーバーには送信しません。複数人で行くときは各自が自分のスマホで記録します。6時間以上前の記録が残っていると「新しく始める」を案内します。
 - PDF の文字サイズは、全品が 4 段（表・裏の左右）に収まる最大値を自動で選び、各段の長さを揃えます。
 - Chrome が標準の場所にない場合は `CHROME_PATH` で指定してください。
+
+## 食べ放題の記録ページ
+
+- 2026-12-18: https://kzt-fuku.github.io/kappa-sushi-menu/eaten/2026-12-18/
+
+レシートの品名・数量をページ内の `ITEMS` に書き、通常価格はその日の公式 JSON（`menulist.json`）の
+`sell_price_tax10per` を使います。レシートの品名が公式と違う品は `note` に計算に使った商品を書きます。
+レシートの写真は位置情報やポイントカード番号を含むため、リポジトリに入れません。
 
 ## バージョン
 
