@@ -3,3 +3,8 @@ tools/node_modules/
 tools/fonts/
 __pycache__/
 進捗.md
+# レシート等の写真（位置情報・ポイントカード番号を含むため公開しない）
+*.JPG
+*.jpg
+*.HEIC
+*.heic
